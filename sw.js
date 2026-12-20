@@ -1,4 +1,4 @@
-const CACHE='impostor-v1';
+const CACHE='impostor-v3';
 const FILES=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png',
  'fonts/nunito-500.woff2','fonts/nunito-600.woff2','fonts/nunito-700.woff2','fonts/nunito-800.woff2','fonts/nunito-900.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)));self.skipWaiting()});

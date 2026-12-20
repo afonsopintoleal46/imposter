@@ -42,14 +42,23 @@ h1,h2,h3{margin:0;font-weight:900;letter-spacing:-.01em;line-height:1.1}
 .tabbar button{border:0;background:none;display:grid;justify-items:center;gap:2px;padding:6px 0;min-height:52px;font-weight:800;font-size:11px;color:var(--mut)}
 .tabbar svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tabbar button[aria-current=true]{color:var(--coral)}
-#store{font-size:12px;color:var(--mut);text-align:center;margin:20px 0 0}
+.right{display:flex;align-items:center;gap:8px}
+.cog{width:40px;height:40px;border-radius:50%;border:0;background:var(--card);box-shadow:var(--shadow);display:grid;place-content:center;color:var(--deep)}
+.cog svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cog[aria-pressed=true]{background:var(--deep);color:#fff}
+.quit{border:0;background:var(--csoft);color:var(--coral);border-radius:99px;min-height:36px;padding:0 12px 0 6px;display:inline-flex;align-items:center;gap:2px;font-weight:900;font-size:13px}
+.quit[hidden]{display:none}
+.quit svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.brand{min-width:0}.title{overflow:hidden;text-overflow:ellipsis}
+@media(max-width:380px){.title{display:none}}
+.bar:has(.quit:not([hidden])) .title{display:none}
 </style>
 <div class="phone">
 <div class="bar">
 <div class="brand"><span class="tiles" aria-hidden="true"><i>I</i><i>M</i><i>P</i></span><span class="title">IMPOSTOR</span></div>
-<span class="rp" id="rpill"></span>
+<div class="right"><button class="quit" id="quit" hidden><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg><span>Quit</span></button><span class="rp" id="rpill"></span><button class="cog" id="cog" aria-label="Settings" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
 </div>
-<div id="scroll"><main id="app"></main><p id="store">Saving games…</p></div>
+<div id="scroll"><main id="app"></main></div>
 <nav class="tabbar" id="tabs">
 <button data-tab="play" aria-current="true"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Play</span></button>
 <button data-tab="scores"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg><span>Scores</span></button>
@@ -79,9 +88,9 @@ input[type=text]:disabled{opacity:.5}
 #addForm{flex-wrap:nowrap}
 #addForm .btn{flex:none;padding:0 18px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.chip{display:inline-flex;align-items:center;gap:7px;padding:4px 4px 4px 4px;background:var(--bg);border-radius:99px;font-weight:800;font-size:15px;max-width:100%}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:4px 14px 4px 4px;background:var(--bg);border-radius:99px;font-weight:800;font-size:15px;max-width:100%}
 .chip>span:not(.av){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.chip button{border:0;background:var(--card);width:28px;height:28px;border-radius:50%;font-weight:900;color:var(--coral);flex:none}
+.chip button{margin-right:-10px;border:0;background:var(--card);width:28px;height:28px;border-radius:50%;font-weight:900;color:var(--coral);flex:none}
 .av{display:inline-grid;place-content:center;width:32px;height:32px;border-radius:50%;color:#fff;font-weight:900;font-size:12px;flex:none;box-shadow:inset 0 -3px 0 #0002}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg);border-radius:14px;padding:4px;width:132px;flex:none}
 .seg button{border:0;background:none;border-radius:10px;min-height:40px;font-weight:900;font-size:14px;color:var(--mut)}
@@ -104,6 +113,12 @@ input[type=text]:disabled{opacity:.5}
 .cat:active{transform:scale(.97)}
 .cat[aria-pressed=true]{background:var(--soft);box-shadow:inset 0 0 0 2.5px var(--teal)}
 .cat .o{font-size:15px;line-height:1.15;display:block}
+.cat{position:relative}
+.tick{position:absolute;top:8px;right:8px;width:20px;height:20px;border-radius:50%;background:var(--teal);color:#fff;font-size:12px;font-weight:900;display:grid;place-content:center}
+.mix[aria-pressed=true]{background:var(--deep);box-shadow:inset 0 -4px 0 #0003;color:#fff}
+.mix[aria-pressed=true] .lab{color:#ffffffbb}
+.cont{margin-top:10px}
+.link.inline{margin:0;min-height:0;padding:0 2px;font-size:13px}
 .cat .lab{font-size:10px;letter-spacing:.08em}
 .ic{width:38px;height:38px;border-radius:11px;display:grid;place-content:center;font-weight:900;font-size:17px;color:#fff;flex:none;box-shadow:inset 0 -4px 0 #0002}
 .grouplab{margin:16px 2px 8px}
@@ -198,6 +213,18 @@ input[type=text]:disabled{opacity:.5}
 .ptrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-weight:700;font-size:14px}
 .ptrow:first-child{border-top:0;padding-top:0}
 .ptrow b{font-weight:900;font-size:15px;color:var(--teal);white-space:nowrap}
+.vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.vbtn{border:0;background:var(--card);box-shadow:var(--shadow);border-radius:18px;min-height:64px;padding:10px 12px;display:flex;align-items:center;gap:10px;font-weight:900;font-size:16px;text-align:left}
+.vbtn span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vbtn[aria-pressed=true]{background:var(--coral);color:#fff;box-shadow:inset 0 -4px 0 #0002}
+.vbtn.tie{grid-column:1/-1;justify-content:center}
+.vbtn.tie[aria-pressed=true]{background:var(--deep)}
+.hhead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.link{border:0;background:none;color:var(--coral);font-weight:900;font-size:14px;min-height:44px;margin-top:12px;padding:0 4px}
+.shead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-basis:100%}
+.trash{border:0;background:var(--csoft);color:var(--coral);width:40px;height:40px;border-radius:12px;display:grid;place-content:center;flex:none}
+.trash svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sw:disabled{opacity:.5;cursor:not-allowed}
 .modal{position:absolute;inset:0;background:#0b2a2b88;display:grid;place-items:center;padding:24px;z-index:9}
 .modal .card{width:100%;text-align:center}
 .modal h3{font-size:20px}
@@ -239,10 +266,10 @@ w:[['Umbrella','Toothbrush','Chair','Phone','Clock','Mirror','Pillow','Scissors'
 p:[['Guarda-chuva','Escova de dentes','Cadeira','Telemóvel','Relógio','Espelho','Almofada','Tesoura','Mochila','Candeeiro','Óculos de sol','Chaves','Bicicleta','Vela','Frigorífico'],
 ['Agrafador','Ampulheta','Bússola','Saca-rolhas','Metrónomo','Termóstato','Harmónica','Caleidoscópio','Máquina de escrever','Calço de porta','Tripé','Globo de neve','Lupa','Acordeão','Relógio de sol']]},
 {id:'sports',n:['Sports','Desporto'],g:'Basic',c:'#2bb3b1',
-w:[['Tennis','Basketball','Swimming','Golf','Surfing','Boxing','Skiing','Volleyball','Cycling','Running','Rugby','Baseball','Skateboarding','Table tennis','Yoga'],
-['Curling','Fencing','Water polo','Cricket','Biathlon','Bobsleigh','Lacrosse','Triathlon','Rowing','Archery','Polo','Sumo','Squash','Handball','Decathlon']],
-p:[['Ténis','Basquetebol','Natação','Golfe','Surf','Boxe','Esqui','Voleibol','Ciclismo','Corrida','Râguebi','Basebol','Skate','Ténis de mesa','Ioga'],
-['Curling','Esgrima','Polo aquático','Críquete','Biatlo','Bobsleigh','Lacrosse','Triatlo','Remo','Tiro com arco','Polo','Sumo','Squash','Andebol','Decatlo']]},
+w:[['Karate','Basketball','Swimming','Golf','Surfing','Boxing','Skiing','Volleyball','Cycling','Running','Rugby','Baseball','Skateboarding','Climbing','Yoga'],
+['Curling','Fencing','Water polo','Cricket','Biathlon','Bobsleigh','Lacrosse','Triathlon','Rowing','Archery','Polo','Sumo','Canoeing','Handball','Decathlon']],
+p:[['Karaté','Basquetebol','Natação','Golfe','Surf','Boxe','Esqui','Voleibol','Ciclismo','Corrida','Râguebi','Basebol','Skate','Escalada','Ioga'],
+['Curling','Esgrima','Polo aquático','Críquete','Biatlo','Bobsleigh','Lacrosse','Triatlo','Remo','Tiro com arco','Polo','Sumo','Canoagem','Andebol','Decatlo']]},
 {id:'business',n:['Business','Negócios'],g:'Other',c:'#157a7c',
 w:[['CEO','Startup','Profit','Invoice','Meeting','Salary','Marketing','Bank','Investor','Budget','Office','Brand','Customer','Contract','Stock market'],
 ['EBITDA','IPO','Venture capital','Due diligence','Cash flow','Unicorn','Merger','Dividend','Burn rate','Supply chain','Balance sheet','Hostile takeover','Term sheet','Churn','Bootstrapping']],
@@ -263,11 +290,11 @@ w:[['Goal','Penalty','Cristiano Ronaldo','Messi','Referee','Champions League','W
 ['VAR','Tiki-taka','False nine','Panenka','Gegenpressing','Nutmeg','Bicycle kick','Clean sheet','Transfer window',"Ballon d'Or",'Eusébio','Mourinho','Catenaccio','Derby','Golden Boot']],
 p:[['Golo','Penálti','Cristiano Ronaldo','Messi','Árbitro','Liga dos Campeões','Mundial','Guarda-redes','Cartão vermelho','Canto','Benfica','Real Madrid','Fora de jogo','Hat-trick','Livre'],
 ['VAR','Tiki-taka','Falso nove','Panenka','Gegenpressing','Cueca','Pontapé de bicicleta','Baliza a zero','Mercado de transferências','Bola de Ouro','Eusébio','Mourinho','Catenaccio','Dérbi','Bota de Ouro']]},
-{id:'padel',n:['Padel','Padel'],g:'Other',c:'#2bb3b1',
-w:[['Racket','Net','Glass wall','Serve','Doubles','Volley','Lob','Smash','Court','Ball','Partner','Tie-break','Grip','Rally','Fence'],
-['Bandeja','Víbora','Chiquita','Por tres','Por cuatro','Bajada','Golden point','Contrapared','Rulo','Gancho','Drive side','Backhand side','Diamond racket','Wall exit','Remate']],
-p:[['Raquete','Rede','Vidro','Serviço','Pares','Vólei','Balão','Smash','Campo','Bola','Parceiro','Tie-break','Pega','Troca de bolas','Rede metálica'],
-['Bandeja','Víbora','Chiquita','Por tres','Por cuatro','Bajada','Ponto de ouro','Contraparede','Rulo','Gancho','Lado direito','Lado esquerdo','Raquete diamante','Saída de parede','Remate']]},
+{id:'rackets',n:['Rackets','Raquetes'],g:'Other',c:'#2bb3b1',
+w:[['Racket','Net','Serve','Ball','Doubles','Volley','Lob','Smash','Court','Tie-break','Grip','Rally','Glass wall','Wimbledon','Ace','Clay court'],
+['Bandeja','Víbora','Chiquita','Por tres','Bajada','Golden point','Contrapared','Grand Slam','Deuce','Hawk-Eye','Topspin','Slice','Drop shot','Break point','Double fault','Passing shot']],
+p:[['Raquete','Rede','Serviço','Bola','Pares','Vólei','Balão','Smash','Campo','Tie-break','Pega','Troca de bolas','Vidro','Wimbledon','Ás','Terra batida'],
+['Bandeja','Víbora','Chiquita','Por tres','Bajada','Ponto de ouro','Contraparede','Grand Slam','Iguais','Olho de falcão','Topspin','Slice','Amorti','Break point','Dupla falta','Passing shot']]},
 {id:'boardgames',n:['Board Games','Jogos de Tabuleiro'],g:'Other',c:'#f26b3a',
 w:[['Monopoly','Chess','Scrabble','Uno','Dice','Cluedo','Jenga','Risk','Poker','Checkers','Pictionary','Trivial Pursuit','Dominoes','Battleship','Twister'],
 ['Catan','Ticket to Ride','Carcassonne','Pandemic','Codenames','Wingspan','Azul','Terraforming Mars','Dixit','Splendor','7 Wonders','Gloomhaven','Dominion','Root','Everdell']],
@@ -295,7 +322,7 @@ const fmtDate=t=>{const loc=S.lang==='pt'?'pt-PT':undefined;return new Date(t).t
 
 let S, H=ls.get('imp_hist',[]), tab='play', db=null, timerInt=null, confirmDel=null;
 
-function fresh(){return{screen:'setup',players:ls.get('imp_players',[]),cat:'mix',level:1,imps:1,hint:true,tmin:2,lang:'en',session:null,round:null,used:[]}}
+function fresh(){return{screen:'setup',players:ls.get('imp_players',[]),mode:'chaos',cats:[],level:1,imps:1,hint:true,tmin:2,lang:'en',scored:true,session:null,round:null,used:[]}}
 
 function av(name,i){return `<span class="av" style="background:${AVC[i%AVC.length]}">${esc(ini(name)||'?')}</span>`}
 function pIdx(name){return Math.max(0,S.players.indexOf(name))}
@@ -305,24 +332,43 @@ const toTop=()=>document.getElementById('scroll').scrollTo({top:0,behavior:'smoo
 function render(){
   document.documentElement.lang=S.lang==='pt'?'pt-PT':'en';
   document.querySelectorAll('#tabs button').forEach(b=>{b.setAttribute('aria-current',b.dataset.tab===tab);const s=b.querySelector('span');s.textContent=({play:L('Play','Jogar'),scores:L('Scores','Pontos'),rules:L('Rules','Regras')})[b.dataset.tab]});
+  $('#cog').setAttribute('aria-pressed',tab==='settings');$('#cog').setAttribute('aria-label',L('Settings','Definições'));
+  $('#quit').hidden=!(S.screen!=='setup'&&S.session);$('#quit').querySelector('span').textContent=L('Quit','Sair');
   $('#rpill').innerHTML=S.session?`<i></i>${L('Round','Ronda')} ${S.session.rounds.length+(S.screen==='result'?0:1)}`:'';
   const app=$('#app');
   if(tab==='scores')app.innerHTML=boardView()+histView();
   else if(tab==='rules')app.innerHTML=rulesView();
+  else if(tab==='settings')app.innerHTML=settingsView();
   else app.innerHTML=({setup:setupView,reveal:revealView,play:playView,vote:voteView,guess:guessView,result:resultView})[S.screen]();
   if(tab==='play'&&S.screen==='play')tick();
-  setStore();
+}
+
+function settingsView(){
+  return `<h2 class="h2">${L('Settings','Definições')}</h2>
+  <div class="card">
+    <div class="opt"><div><b>${L('Language','Idioma')}</b><small>${L('Screens and word lists','Ecrãs e listas de palavras')}</small></div><div class="seg"><button data-lang="en" aria-pressed="${S.lang==='en'}">EN</button><button data-lang="pt" aria-pressed="${S.lang==='pt'}">PT</button></div></div>
+  </div>
+  <p class="note">${L('A round already in progress keeps its language; the next round uses the new one.','Uma ronda já a decorrer mantém o idioma; a próxima usa o novo.')}</p>
+  <button class="btn big" style="margin-top:18px" data-tab="play">${L('Done','Feito')}</button>`;
 }
 
 function setupView(){
   const ses=S.session;
-  const tile=p=>`<button class="cat" data-cat="${p.id}" aria-pressed="${S.cat===p.id}"><span class="ic" style="background:${p.c}">${esc(pname(p)[0])}</span><span><span class="o">${esc(pname(p))}</span><span class="lab">${p.w[0].length+p.w[1].length} ${L('words','palavras')}</span></span></button>`;
-  const groups=[['Basic',L('Basic','Básico')],['Other',L('Other','Outros')]].map(([g,lab])=>`<div class="lab grouplab">${lab}</div><div class="cats">${
-    (g==='Basic'?`<button class="cat" data-cat="mix" aria-pressed="${S.cat==='mix'}"><span class="ic" style="background:linear-gradient(135deg,#1f9c9c,#f26b3a)">∗</span><span><span class="o">${L('Mix it up','Mistura')}</span><span class="lab">${L('All packs','Todas')}</span></span></button>`:'')+
-    PACKS.filter(p=>p.g===g).map(tile).join('')}</div>`).join('');
+  const on=id=>S.mode==='pick'&&S.cats.includes(id);
+  const tile=p=>`<button class="cat" data-cat="${p.id}" aria-pressed="${on(p.id)}"><span class="ic" style="background:${p.c}">${esc(pname(p)[0])}</span><span><span class="o">${esc(pname(p))}</span><span class="lab">${p.w[0].length+p.w[1].length} ${L('words','palavras')}</span></span>${on(p.id)?'<span class="tick">✓</span>':''}</button>`;
+  const lucky=ses&&ses.lucky?ses.lucky.map(id=>pname(pack(id))).join(', '):'';
+  const mixes=`<div class="cats mixes">
+    <button class="cat mix" data-mode="chaos" aria-pressed="${S.mode==='chaos'}"><span class="ic" style="background:linear-gradient(135deg,#1f9c9c,#f26b3a)">∞</span><span><span class="o">${L('Total chaos','Caos total')}</span><span class="lab">${L('All packs','Todas')}</span></span></button>
+    <button class="cat mix" data-mode="lucky" aria-pressed="${S.mode==='lucky'}"><span class="ic" style="background:linear-gradient(135deg,#f26b3a,#f5a524)">?</span><span><span class="o">${L('Lucky dip','Tômbola')}</span><span class="lab">${L('3 random packs','3 ao calhas')}</span></span></button>
+  </div>${S.mode==='lucky'&&lucky?`<p class="note">${L('This game: ','Neste jogo: ')}${esc(lucky)}</p>`:''}`;
+  const groups=[['Basic',L('Basic','Básico')],['Other',L('Other','Outros')]].map(([g,lab])=>`<div class="lab grouplab">${lab}</div><div class="cats">${PACKS.filter(p=>p.g===g).map(tile).join('')}</div>`).join('');
+  const nsel=S.cats.length;
+  const catSum=S.mode==='chaos'?L('Total chaos','Caos total'):S.mode==='lucky'?L('Lucky dip','Tômbola'):nsel===0?'':nsel<=2?S.cats.map(id=>esc(pname(pack(id)))).join(' + '):`${nsel} ${L('categories','categorias')}`;
+  const ready=S.players.length>=3&&(S.mode!=='pick'||nsel>0);
   const n=S.players.length, maxImp=n>=5?2:1;
   return `
-  ${ses?`<div class="banner"><div><div class="lab">${L('Game in progress','Jogo a decorrer')}</div><b>${L('Round','Ronda')} ${ses.rounds.length+1} · ${ses.players.length} ${L('players','jogadores')}</b></div><button class="btn" data-act="endSession">${L('End game','Terminar')}</button></div>`:''}
+  ${ses?`<div class="banner"><div><div class="lab">${S.resume?L('Previous game','Jogo anterior'):L('Game in progress','Jogo a decorrer')}</div><b>${L('Round','Ronda')} ${ses.rounds.length+(S.resume&&S.resume!=='result'?1:S.resume==='result'?0:1)} · ${ses.players.length} ${L('players','jogadores')}</b></div><button class="btn" data-act="endSession">${L('End game','Terminar')}</button></div>
+  ${S.resume?`<button class="btn big hot cont" data-act="resume">▶ ${L('Continue previous game','Continuar jogo anterior')}</button>`:''}`:''}
   <h2 class="h2">${L('Players','Jogadores')}</h2>
   <div class="card">
     <form id="addForm" class="row"><input type="text" id="pname" placeholder="${L('Add a player','Adicionar jogador')}" maxlength="18" autocomplete="off" ${ses?'disabled':''}><button class="btn hot" ${ses?'disabled':''}>${L('Add','Juntar')}</button></form>
@@ -331,18 +377,21 @@ function setupView(){
   </div>
   <h2 class="h2">${L('Level','Nível')}</h2>
   <div class="levels"><button class="lvl" data-level="1" aria-pressed="${S.level===1}">${lvlName(1)}<small>${L('Everyday words','Palavras do dia a dia')}</small></button><button class="lvl" data-level="2" aria-pressed="${S.level===2}">${lvlName(2)}<small>${L('Niche & tricky','Difíceis e de nicho')}</small></button></div>
-  <h2 class="h2">${L('Category','Categoria')}</h2>
+  <h2 class="h2">${L('Surprise me','Surpreende-me')}</h2>
+  ${mixes}
+  <h2 class="h2">${L('Or pick categories','Ou escolhe categorias')}</h2>
+  <p class="note" style="margin-top:-4px">${L('Choose as many as you like.','Escolhe quantas quiseres.')}${S.mode==='pick'&&nsel?` <button class="link inline" data-act="clearCats">${L('Clear','Limpar')}</button>`:''}</p>
   ${groups}
   <h2 class="h2">${L('Settings','Definições')}</h2>
   <div class="card">
-    <div class="opt"><div><b>${L('Language','Idioma')}</b><small>${L('Words and screens','Palavras e ecrãs')}</small></div><div class="seg"><button data-lang="en" aria-pressed="${S.lang==='en'}">EN</button><button data-lang="pt" aria-pressed="${S.lang==='pt'}">PT</button></div></div>
+    <div class="opt"><div><b>${L('Keep score','Contar pontos')}</b><small>${(ses?ses.scored!==false:S.scored)?L('Points and leaderboard','Pontos e classificação'):L('Just for fun, no points','Só por diversão, sem pontos')}${ses?L(' · set for this game',' · fixo neste jogo'):''}</small></div><button class="sw" data-tog="scored" aria-pressed="${ses?ses.scored!==false:S.scored}" aria-label="${L('Keep score','Contar pontos')}" ${ses?'disabled':''}></button></div>
     <div class="opt"><div><b>${L('Impostors','Impostores')}</b><small>${maxImp===1?L('2 unlocks at 5+ players','2 a partir de 5 jogadores'):L('Up to 2 with 5+ players','Até 2 com 5+ jogadores')}</small></div><div class="seg"><button data-imps="1" aria-pressed="${S.imps===1||maxImp===1}">1</button><button data-imps="2" aria-pressed="${S.imps===2&&maxImp===2}" ${maxImp===1?'disabled':''}>2</button></div></div>
     <div class="opt"><div><b>${L('Debate timer','Temporizador')}</b><small>${L('Time to debate before voting','Tempo de debate antes de votar')}</small></div><div class="seg s3"><button data-tmin="0" aria-pressed="${S.tmin===0}">${L('Off','Não')}</button><button data-tmin="1" aria-pressed="${S.tmin===1}">1m</button><button data-tmin="2" aria-pressed="${S.tmin===2}">2m</button></div></div>
     <div class="opt"><div><b>${L('Category hint','Pista da categoria')}</b><small>${L('Impostor sees the category','O impostor vê a categoria')}</small></div><button class="sw" data-tog="hint" aria-pressed="${S.hint}" aria-label="${L('Category hint','Pista da categoria')}"></button></div>
   </div>
   <div class="sticky">
-    <div class="sum">${n<3?L(`Add ${3-n} more player${3-n>1?'s':''} to start`,`Faltam ${3-n} jogador${3-n>1?'es':''}`):`${n} ${L('players','jogadores')} · ${S.cat==='mix'?L('Mix','Mistura'):esc(pname(pack(S.cat)))} · ${lvlName(S.level)}`}</div>
-    <button class="btn big hot" data-act="start" ${n<3?'disabled':''}>${ses?L('Next round','Próxima ronda'):L('Start game','Começar jogo')}</button>
+    <div class="sum">${n<3?L(`Add ${3-n} more player${3-n>1?'s':''} to start`,`Faltam ${3-n} jogador${3-n>1?'es':''}`):S.mode==='pick'&&!nsel?L('Pick at least one category','Escolhe pelo menos uma categoria'):`${n} ${L('players','jogadores')} · ${catSum} · ${lvlName(S.level)}`}</div>
+    ${S.resume?`<button class="btn big hot" data-act="resume">${L('Continue game','Continuar jogo')}</button>`:`<button class="btn big hot" data-act="start" ${ready?'':'disabled'}>${ses?L('Next round','Próxima ronda'):L('Start game','Começar jogo')}</button>`}
   </div>`;
 }
 
@@ -381,21 +430,22 @@ function playView(){
 }
 
 function voteView(){
-  const r=S.round, nv=Object.keys(r.votes).length, done=nv===S.players.length;
-  return `<h2 class="h2">${L("Who's the impostor?",'Quem é o impostor?')}</h2>
-  <p class="note" style="margin-top:-4px">${L('Everyone picks a suspect. Correct votes earn a point. A tie means nobody is caught.','Cada um escolhe um suspeito. Votos certos valem um ponto. Empate significa que ninguém é apanhado.')}</p>
-  <div class="card" style="margin-top:12px">${S.players.map((v,vi)=>`<div class="voter"><div class="who">${av(v,vi)}<span>${esc(v)} ${L('votes for','vota em')}</span></div><div class="picks">${S.players.map((s,si)=>si===vi?'':`<button class="pick" data-vote="${vi}:${si}" aria-pressed="${r.votes[vi]===si}">${av(s,si)}<span>${esc(s)}</span></button>`).join('')}</div></div>`).join('')}</div>
-  <div class="sticky"><div class="sum">${nv} ${L('of','de')} ${S.players.length} ${L('voted','votaram')}</div><button class="btn big hot" data-act="tally" ${done?'':'disabled'}>${L('Reveal the vote','Revelar votação')}</button></div>`;
+  const r=S.round, sel=r.pick;
+  return `<h2 class="h2">${L('Time to vote','Hora de votar')}</h2>
+  <p class="note" style="margin-top:-4px">${L('Vote together (hands up on three!), then tap who the group voted out.','Votem todos ao mesmo tempo (mão no ar ao três!) e toquem em quem foi expulso.')}</p>
+  <div class="vgrid">${S.players.map((s,si)=>`<button class="vbtn" data-pick="${si}" aria-pressed="${sel===si}">${av(s,si)}<span>${esc(s)}</span></button>`).join('')}
+  <button class="vbtn tie" data-pick="-1" aria-pressed="${sel===-1}"><span class="av" style="background:var(--mut)">=</span><span>${L("It's a tie",'Empate')}</span></button></div>
+  <div class="sticky"><button class="btn big hot" data-act="tally" ${sel==null?'disabled':''}>${sel==null?L('Pick who is out','Escolham quem sai'):sel===-1?L('Nobody is out','Ninguém sai'):L('Vote out ','Expulsar ')+esc(S.players[sel])}</button></div>`;
 }
 
 function guessView(){
   const r=S.round, n=S.players[r.eliminated];
   return `<div class="res imp" style="margin-top:6px"><span class="bub" style="left:75%;top:-30%;width:140px;height:140px"></span>
-    <div class="lab">${L('Caught!','Apanhado!')}</div><h2>${esc(n)} ${L('is an impostor','é impostor')}</h2><p>${L('Last chance: pick the secret word to steal 2 points.','Última hipótese: escolhe a palavra secreta e rouba 2 pontos.')}</p></div>
+    <div class="lab">${L('Caught!','Apanhado!')}</div><h2>${esc(n)} ${L('is an impostor','é impostor')}</h2><p>${L('Last chance: guess the secret word to steal the win.','Última hipótese: adivinha a palavra secreta e rouba a vitória.')}</p></div>
     <div class="opts">${r.options.map(o=>`<button data-guess="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
 }
 
-function whyText(codes){if(typeof codes==='string')return codes;return (codes||[]).map(c=>({surv:L('Survived as impostor','Sobreviveu como impostor'),guess:L('Guessed the word','Adivinhou a palavra'),vote:L('Correct vote','Voto certo'),crew:L('Crew win','Vitória da equipa')})[c]||c).join(' · ')}
+function whyText(codes){if(typeof codes==='string')return codes;return (codes||[]).map(c=>({surv:L('Escaped as impostor','Escapou como impostor'),guess:L('Guessed the word','Adivinhou a palavra'),crew:L('Caught the impostor','Apanhou o impostor')})[c]||c).join(' · ')}
 
 function resultView(){
   const r=S.round, impWin=r.outcome!=='crew', p=pack(r.cat);
@@ -405,7 +455,7 @@ function resultView(){
   const sub=r.outcome==='survived'?(r.eliminated==null?L(`The vote tied, so ${imps} slipped away.`,`Houve empate, por isso ${imps} escapou.`):L(`You voted out ${el}, but it was ${imps}.`,`Expulsaram ${el}, mas era ${imps}.`))
     :r.outcome==='guessed'?L(`${el} was caught but guessed the word.`,`${el} foi apanhado mas adivinhou a palavra.`)
     :L(`${imps} got caught and missed the word`,`${imps} foi apanhado e falhou a palavra`)+(r.guess?L(` (guessed “${r.guess}”)`,` (disse “${r.guess}”)`):'')+'.';
-  const tot=S.session.totals;
+  const tot=S.session.totals, scored=S.session.scored!==false;
   const rows=S.players.map((n,i)=>({n,i,v:r.points[n]||0,why:r.why[n],t:tot[n]||0})).sort((a,b)=>b.v-a.v||b.t-a.t);
   const bubs=[[72,-25,150],[86,55,80],[-18,62,110]].map(([x,y,s])=>`<span class="bub" style="left:${x}%;top:${y}%;width:${s}px;height:${s}px"></span>`).join('');
   return `<div class="res ${impWin?'imp':'crew'}" style="margin-top:6px">${bubs}
@@ -414,8 +464,9 @@ function resultView(){
     <p>${esc(sub)}</p>
     <div class="wd">${esc(r.word)}</div>
   </div>
-  <h2 class="h2">${L('This round','Esta ronda')}</h2><div class="card">${rows.map(x=>`<div class="pt">${av(x.n,x.i)}<div class="n">${esc(x.n)}${r.impostors.includes(x.i)?` <span class="pill p"><i></i>Impostor</span>`:''}<div class="why">${esc(whyText(x.why))||L('No points','Sem pontos')}</div></div><span class="v ${x.v?'plus':'muted'}">+${x.v}</span></div>`).join('')}</div>
-  <h2 class="h2">${L('Game total','Total do jogo')}</h2><div class="card">${Object.entries(tot).sort((a,b)=>b[1]-a[1]).map(([n,v],k)=>`<div class="pt"><span class="o" style="width:20px;color:var(--mut)">${k+1}</span>${av(n,pIdx(n))}<div class="n">${esc(n)}</div><span class="v">${v}</span></div>`).join('')}</div>
+  ${scored?`<h2 class="h2">${L('This round','Esta ronda')}</h2><div class="card">${rows.map(x=>`<div class="pt">${av(x.n,x.i)}<div class="n">${esc(x.n)}${r.impostors.includes(x.i)?` <span class="pill p"><i></i>Impostor</span>`:''}<div class="why">${esc(whyText(x.why))||L('No points','Sem pontos')}</div></div><span class="v ${x.v?'plus':'muted'}">+${x.v}</span></div>`).join('')}</div>
+  <h2 class="h2">${L('Game total','Total do jogo')}</h2><div class="card">${Object.entries(tot).sort((a,b)=>b[1]-a[1]).map(([n,v],k)=>`<div class="pt"><span class="o" style="width:20px;color:var(--mut)">${k+1}</span>${av(n,pIdx(n))}<div class="n">${esc(n)}</div><span class="v">${v}</span></div>`).join('')}</div>`
+  :`<h2 class="h2">${L('Wins so far','Vitórias até agora')}</h2><div class="card"><div class="pt"><span class="av" style="background:var(--teal)">✓</span><div class="n">${L('Crew','Equipa')}</div><span class="v">${S.session.rounds.filter(x=>x.outcome==='crew').length}</span></div><div class="pt"><span class="av" style="background:var(--coral)">?</span><div class="n">${L('Impostors','Impostores')}</div><span class="v">${S.session.rounds.filter(x=>x.outcome!=='crew').length}</span></div></div>`}
   <div class="sticky"><div class="row" style="flex-wrap:nowrap"><button class="btn big ghost" data-act="endSession" style="flex:1">${L('End game','Terminar')}</button><button class="btn big hot" data-act="again" style="flex:2">${L('Next round','Próxima ronda')}</button></div></div>`;
 }
 
@@ -423,12 +474,13 @@ function resultView(){
 function boardView(){
   const st={};let rounds=0;
   for(const s of H){
+    if(s.scored===false){rounds+=(s.rounds||[]).length;continue}
     const tot=s.totals||{}, best=Math.max(0,...Object.values(tot));
     for(const n of s.players){const o=st[n]||(st[n]={pts:0,games:0,wins:0,impR:0,impW:0});o.games++;o.pts+=tot[n]||0;if(best>0&&tot[n]===best)o.wins++}
     for(const r of s.rounds||[]){rounds++;for(const n of r.impostors){const o=st[n];if(o){o.impR++;if(r.outcome!=='crew')o.impW++}}}
   }
   const list=Object.entries(st).sort((a,b)=>b[1].pts-a[1].pts||b[1].wins-a[1].wins);
-  const cur=S.session&&Object.entries(S.session.totals).sort((a,b)=>b[1]-a[1]);
+  const cur=S.session&&S.session.scored!==false&&Object.entries(S.session.totals).sort((a,b)=>b[1]-a[1]);
   const top=list[0];
   return `<h2 class="h2">${L('All time','Desde sempre')}</h2>
   <div class="stat"><div><b>${H.length}</b><span class="lab">${L('Games','Jogos')}</span></div><div><b>${rounds}</b><span class="lab">${L('Rounds','Rondas')}</span></div><div><b>${list.length}</b><span class="lab">${L('Players','Jogadores')}</span></div><div><b>${top?esc(top[0].split(' ')[0]):'–'}</b><span class="lab">${L('Leader','Líder')}</span></div></div>
@@ -436,51 +488,54 @@ function boardView(){
   <h2 class="h2">${L('Leaderboard','Classificação')}</h2>
   ${list.length?`<div class="card"><div class="lbr h"><span class="lab">#</span><span class="lab">${L('Player','Jogador')}</span><span class="lab h2l">${L('Pts','Pts')}</span><span class="lab h2l">${L('Wins','Vitórias')}</span></div>
   ${list.map(([n,o],k)=>`<div class="lbr"><span class="rk">${k+1}</span><span class="who">${av(n,k)}<span>${esc(n)}</span></span><span class="num">${o.pts}</span><span class="num">${o.wins}</span></div>`).join('')}</div>
-  <p class="note">${L('Wins = games finished with the top score (ties count for everyone).','Vitórias = jogos terminados com a pontuação máxima (empates contam para todos).')}</p>`:`<div class="empty">${L('No games yet. Play a round and the leaderboard fills in.','Ainda não há jogos. Joga uma ronda para encher a classificação.')}</div>`}`;
+  <p class="note">${L('Wins = games finished with the top score (ties count for everyone). Just-for-fun games don’t count.','Vitórias = jogos terminados com a pontuação máxima (empates contam para todos). Jogos só por diversão não contam.')}</p>`:`<div class="empty">${L('No games yet. Play a round and the leaderboard fills in.','Ainda não há jogos. Joga uma ronda para encher a classificação.')}</div>`}`;
 }
 
 function histView(){
   const list=H.slice().sort((a,b)=>b.started-a.started);
   if(!list.length)return `<h2 class="h2">${L('History','Histórico')}</h2><div class="empty">${L('Finished rounds show up here, grouped by game.','As rondas terminadas aparecem aqui, agrupadas por jogo.')}</div>`;
-  return `<h2 class="h2">${L('History','Histórico')}</h2>${list.map(s=>{
+  const canClear=list.some(s=>!(S.session&&S.session.id===s.id));
+  return `<div class="hhead"><h2 class="h2">${L('History','Histórico')}</h2>${canClear?`<button class="link" data-act="clearAll">${L('Clear all','Apagar tudo')}</button>`:''}</div>${list.map(s=>{
+    const fun=s.scored===false, nr=(s.rounds||[]).length;
     const tot=Object.entries(s.totals||{}).sort((a,b)=>b[1]-a[1]);const best=tot[0]?tot[0][1]:0;
     const winners=tot.filter(x=>x[1]===best&&best>0).map(x=>x[0]);
+    const cw=(s.rounds||[]).filter(r=>r.outcome==='crew').length;
     const live=S.session&&S.session.id===s.id;
-    return `<details class="card sess"><summary><span class="t">${fmtDate(s.started)}</span>
+    return `<details class="card sess"><summary><div class="shead"><span class="t">${fmtDate(s.started)}</span>${live?'':`<button class="trash" data-delsess="${esc(s.id)}" aria-label="${L('Delete game','Apagar jogo')}"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>`}</div>
       ${live?`<span class="pill b"><i></i>${L('In progress','A decorrer')}</span>`:''}
-      <span class="pill"><i></i>${winners.length?esc(winners.join(' & '))+L(' won',winners.length>1?' ganharam':' ganhou'):L('No winner','Sem vencedor')}</span>
-      <span class="pill b"><i></i>${(s.rounds||[]).length} ${(s.rounds||[]).length===1?L('round','ronda'):L('rounds','rondas')}</span>
-      <div class="mini" style="flex-basis:100%">${tot.map(([n,v])=>`<span>${esc(n)} <b>${v}</b></span>`).join('')}</div></summary>
+      ${fun?`<span class="pill p"><i></i>${L('Just for fun','Só diversão')}</span><span class="pill"><i></i>${L('Crew','Equipa')} ${cw} · Impostor ${nr-cw}</span>`
+        :`<span class="pill"><i></i>${winners.length?esc(winners.join(' & '))+L(' won',winners.length>1?' ganharam':' ganhou'):L('No winner','Sem vencedor')}</span>`}
+      <span class="pill b"><i></i>${nr} ${nr===1?L('round','ronda'):L('rounds','rondas')}</span>
+      <div class="mini" style="flex-basis:100%">${fun?s.players.map(n=>`<span>${esc(n)}</span>`).join(''):tot.map(([n,v])=>`<span>${esc(n)} <b>${v}</b></span>`).join('')}</div></summary>
       <div class="rounds">${(s.rounds||[]).map((r,k)=>`<div class="rd"><span class="o">#${k+1}</span><div><b>${esc(r.word)}</b> <span class="muted">· ${esc(r.catName)} · ${lvlName(r.level)}</span><br><span class="muted">Impostor: ${esc(r.impostors.join(' & '))}${r.eliminated?` · ${L('Voted out','Expulso')}: ${esc(r.eliminated)}`:` · ${L('Tied vote','Empate')}`}</span></div><span class="pill ${r.outcome==='crew'?'':'p'}"><i></i>${r.outcome==='crew'?L('Crew','Equipa'):'Impostor'}</span></div>`).join('')}</div>
-      ${live?'':`<div class="row" style="margin-top:12px;justify-content:flex-end"><button class="btn ghost" data-delsess="${esc(s.id)}">${L('Delete game','Apagar jogo')}</button></div>`}
     </details>`}).join('')}`;
 }
 
 function rulesView(){
   const steps=S.lang==='pt'?[['Recebe a carta','Passem o telemóvel. Todos veem a mesma palavra secreta, exceto o impostor (que pode ver a categoria).'],
      ['Dá pistas','Deem duas voltas. Uma palavra cada. Muito óbvio ajuda o impostor, muito vago parece suspeito.'],
-     ['Debate e votação','Discutam e depois todos votam. Quem tiver mais votos sai. Empate significa que ninguém sai.'],
+     ['Debate e votação','Discutam e votem todos ao mesmo tempo. Quem tiver mais votos sai. Empate significa que ninguém sai.'],
      ['Última hipótese','O impostor apanhado escolhe a palavra entre seis opções. Se acertar, rouba a ronda.']]
    :[['Get your card','Pass the phone. Everyone sees the same secret word, except the impostor (who may see the category).'],
      ['Give clues','Go around twice. One word each. Too obvious helps the impostor, too vague looks suspicious.'],
-     ['Debate & vote','Argue it out, then everyone votes. Most votes is out. A tie means nobody is.'],
+     ['Debate & vote','Argue it out, then vote together. The player with most votes is out. A tie means nobody is.'],
      ['Last chance','A caught impostor picks the word from six options. Right answer steals the round.']];
   return `<h2 class="h2">${L('How to play','Como jogar')}</h2><div class="rules">${steps.map(([t,d],k)=>`<div class="card"><span class="num">${k+1}</span><div><b>${t}</b><span class="muted">${d}</span></div></div>`).join('')}</div>
   <h2 class="h2">${L('Points','Pontos')}</h2>
   <div class="card">
-    <div class="ptrow"><span>${L('Impostor survives the vote','O impostor sobrevive à votação')}</span><b>+3 impostor</b></div>
-    <div class="ptrow"><span>${L('Impostor caught, guesses word','Impostor apanhado, acerta a palavra')}</span><b>+2 impostor</b></div>
-    <div class="ptrow"><span>${L('Impostor caught, misses word','Impostor apanhado, falha a palavra')}</span><b>${L('+2 each crew','+2 cada um da equipa')}</b></div>
-    <div class="ptrow"><span>${L('You voted for an impostor','Votaste num impostor')}</span><b>${L('+1 you','+1 para ti')}</b></div>
+    <div class="ptrow"><span>${L('Crew catches the impostor','A equipa apanha o impostor')}</span><b>${L('+1 each crew','+1 cada um da equipa')}</b></div>
+    <div class="ptrow"><span>${L('Impostor escapes or guesses the word','O impostor escapa ou adivinha a palavra')}</span><b>+2 impostor</b></div>
   </div>
-  <p class="note">${L("Two impostors play as a team and share the result. Words don't repeat within a game.",'Dois impostores jogam em equipa e partilham o resultado. As palavras não se repetem no mesmo jogo.')}</p>`;
+  <p class="note">${L("Two impostors play as a team and both get the points. Turn off Keep score to play just for fun. Words don't repeat within a game.",'Dois impostores jogam em equipa e ambos recebem os pontos. Desliga Contar pontos para jogar só por diversão. As palavras não se repetem no mesmo jogo.')}</p>`;
 }
 
 /* ---------- game logic ---------- */
 function startRound(){
   const n=S.players.length; if(n<3)return;
-  if(!S.session){S.session={id:'g'+Date.now().toString(36)+rnd(1e4),started:Date.now(),players:S.players.slice(),rounds:[],totals:Object.fromEntries(S.players.map(p=>[p,0]))};S.used=[]}
-  const packs=S.cat==='mix'?PACKS:[pack(S.cat)];
+  if(!S.session){S.session={id:'g'+Date.now().toString(36)+rnd(1e4),started:Date.now(),players:S.players.slice(),rounds:[],scored:S.scored,totals:Object.fromEntries(S.players.map(p=>[p,0]))};S.used=[]}
+  if(S.mode==='lucky'&&!S.session.lucky)S.session.lucky=shuf(PACKS.map(p=>p.id)).slice(0,3);
+  const ids=S.mode==='lucky'?S.session.lucky:S.mode==='pick'?S.cats.filter(pack):[];
+  const packs=ids.length?ids.map(pack):PACKS;
   const all=packs.flatMap(p=>words(p,S.level,'en').map((_,i)=>[p.id,i]));
   const pool=all.filter(([c,i])=>!S.used.includes(c+S.level+':'+i));
   const [cat,idx]=(pool.length?pool:all)[rnd((pool.length?pool:all).length)];
@@ -491,14 +546,13 @@ function startRound(){
   const st=rnd(n), dir=Math.random()<.5?1:-1;
   let order=[...Array(n)].map((_,j)=>((st+dir*j)%n+n)%n);
   while(impostors.includes(order[0]))order.push(order.shift()); // an impostor never opens
-  S.round={cat,idx,word,lang:S.lang,level:S.level,impostors,revealIdx:0,revealed:false,order,votes:{},eliminated:null,options:[],guess:null,outcome:null,points:{},why:{}};
-  S.screen='reveal';stopTimer();timeLeft=S.tmin*60;save();render();toTop();
+  S.round={cat,idx,word,lang:S.lang,level:S.level,impostors,revealIdx:0,revealed:false,order,pick:null,eliminated:null,options:[],guess:null,outcome:null,points:{},why:{}};
+  S.resume=null;S.screen='reveal';stopTimer();timeLeft=S.tmin*60;save();render();toTop();
 }
 
 function tally(){
-  const r=S.round,c={};Object.values(r.votes).forEach(s=>c[s]=(c[s]||0)+1);
-  const max=Math.max(...Object.values(c)),top=Object.keys(c).filter(k=>c[k]===max).map(Number);
-  r.eliminated=top.length===1?top[0]:null;
+  const r=S.round;if(r.pick==null)return;
+  r.eliminated=r.pick>=0?r.pick:null;
   if(r.eliminated!=null&&r.impostors.includes(r.eliminated)){
     const others=shuf(words(pack(r.cat),r.level,r.lang).filter(w=>w!==r.word)).slice(0,5);
     r.options=shuf([r.word,...others]);S.screen='guess';render();toTop();
@@ -510,9 +564,10 @@ function finish(outcome){
   const P={},W={},add=(n,v,why)=>{P[n]=(P[n]||0)+v;(W[n]=W[n]||[]).push(why)};
   S.players.forEach((n,i)=>{
     const imp=r.impostors.includes(i);
-    if(imp){if(outcome==='survived')add(n,3,'surv');if(outcome==='guessed')add(n,2,'guess')}
-    else{if(r.impostors.includes(r.votes[i]))add(n,1,'vote');if(outcome==='crew')add(n,2,'crew')}
+    if(imp){if(outcome==='survived')add(n,2,'surv');if(outcome==='guessed')add(n,2,'guess')}
+    else if(outcome==='crew')add(n,1,'crew');
   });
+  if(S.session.scored===false){for(const k in P)delete P[k];for(const k in W)delete W[k]}
   r.points=P;r.why=W;
   for(const[n,v]of Object.entries(P))S.session.totals[n]=(S.session.totals[n]||0)+v;
   S.session.rounds.push({word:r.word,cat:r.cat,catName:pack(r.cat).n[r.lang==='pt'?1:0],level:r.level,lang:r.lang,impostors:r.impostors.map(i=>S.players[i]),eliminated:r.eliminated!=null?S.players[r.eliminated]:null,outcome,guess:r.guess,points:P,at:Date.now()});
@@ -538,11 +593,16 @@ async function persistSession(){
   const s=S.session;if(!s||!s.rounds.length)return;upsertLocal(s);
   if(db){try{await db.doc('sessions/'+s.id).set(JSON.parse(JSON.stringify(s)));storeOk=true}catch(e){storeOk=false;storeMsg='sync'}setStore()}
 }
+async function clearAll(){
+  const keep=S.session?S.session.id:null, gone=H.filter(x=>x.id!==keep).map(x=>x.id);
+  H=H.filter(x=>x.id===keep);ls.set('imp_hist',H);render();
+  if(db)for(const id of gone){try{await db.doc('sessions/'+id).delete()}catch(e){}}
+}
 async function deleteSession(id){
   H=H.filter(x=>x.id!==id);ls.set('imp_hist',H);render();
   if(db){try{await db.doc('sessions/'+id).delete()}catch(e){}}
 }
-function setStore(){const el=$('#store');if(!el||storeOk===null)return;
+function setStore(){return;const el=null;if(!el)return;
   el.textContent=storeMsg==='sync'?L('Couldn’t sync this game; it’s kept on this device.','Não foi possível sincronizar; o jogo fica neste dispositivo.')
    :storeOk?L('Games are saved to this page, so your history is there on any device.','Os jogos ficam guardados nesta página, em qualquer dispositivo.')
    :L('Games are saved on this device only.','Os jogos ficam guardados só neste dispositivo.')}
@@ -573,15 +633,18 @@ document.addEventListener('click',e=>{
   if(d.m){$('#modal').innerHTML='';if(d.m==='yes'&&confirmDel)confirmDel();confirmDel=null;return}
   if(d.tab){tab=d.tab;render();toTop();return}
   if(d.del!=null){S.players.splice(+d.del,1);save();render();return}
-  if(d.cat){S.cat=d.cat;render();return}
+  if(d.cat){if(S.mode!=='pick'){S.mode='pick';S.cats=[]}const i=S.cats.indexOf(d.cat);if(i>=0)S.cats.splice(i,1);else S.cats.push(d.cat);render();return}
+  if(d.mode){S.mode=d.mode;render();return}
+  if(t.id==='quit'){if(S.screen!=='setup'){S.resume=S.screen;S.screen='setup';stopTimer()}tab='play';render();toTop();return}
   if(d.level){S.level=+d.level;render();return}
   if(d.imps){S.imps=+d.imps;render();return}
   if(d.tmin){S.tmin=+d.tmin;render();return}
   if(d.lang){S.lang=d.lang;render();return}
-  if(d.tog){S[d.tog]=!S[d.tog];render();return}
-  if(d.vote){const[v,s]=d.vote.split(':').map(Number);S.round.votes[v]=s;render();return}
+  if(d.tog){if(d.tog==='scored'&&S.session)return;S[d.tog]=!S[d.tog];render();return}
+  if(t.id==='cog'){tab=tab==='settings'?'play':'settings';render();toTop();return}
+  if(d.pick!=null){S.round.pick=+d.pick;render();return}
   if(d.guess!=null){S.round.guess=d.guess;finish(d.guess===S.round.word?'guessed':'crew');return}
-  if(d.delsess){ask(L('Delete this game from the history?','Apagar este jogo do histórico?'),L('Delete','Apagar'),()=>deleteSession(d.delsess));return}
+  if(d.delsess){e.preventDefault();ask(L('Delete this game from the history?','Apagar este jogo do histórico?'),L('Delete','Apagar'),()=>deleteSession(d.delsess));return}
   const a=d.act;
   if(a==='start'||a==='again')startRound();
   else if(a==='flip'){S.round.revealed=true;render()}
@@ -590,7 +653,10 @@ document.addEventListener('click',e=>{
   else if(a==='resetTimer'){stopTimer();timeLeft=S.tmin*60;tick()}
   else if(a==='toVote'){stopTimer();S.screen='vote';render();toTop()}
   else if(a==='tally')tally();
-  else if(a==='endSession')ask(L('End this game?','Terminar este jogo?'),L('End game','Terminar'),()=>{persistSession();S.session=null;S.round=null;S.screen='setup';tab='play';render();toTop()});
+  else if(a==='resume'){S.screen=S.resume||'setup';S.resume=null;tab='play';render();toTop()}
+  else if(a==='clearCats'){S.cats=[];render()}
+  else if(a==='clearAll')ask(L('Delete all finished games?','Apagar todos os jogos terminados?'),L('Delete all','Apagar tudo'),clearAll);
+  else if(a==='endSession')ask(L('End this game?','Terminar este jogo?'),L('End game','Terminar'),()=>{persistSession();S.session=null;S.round=null;S.resume=null;S.screen='setup';tab='play';render();toTop()});
 });
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.front')){e.preventDefault();S.round.revealed=true;render()}});
 document.addEventListener('submit',e=>{
@@ -606,6 +672,13 @@ function start(data){
   if(S.tmin==null)S.tmin=S.timer===false?0:2;
   if(!S.lang)S.lang='en';
   if(S.round&&!S.round.lang)S.round.lang='en';
+  if(S.round&&S.round.pick===undefined)S.round.pick=null;
+  if(S.scored===undefined)S.scored=true;
+  if(!S.mode){S.mode=(!S.cat||S.cat==='mix'||!pack(S.cat))?'chaos':'pick';S.cats=S.mode==='pick'?[S.cat]:[]}
+  S.cats=(S.cats||[]).filter(pack);if(S.cat==='padel'&&S.mode==='pick'&&!S.cats.length)S.mode='chaos';
+  delete S.cat;
+  if(!S.session){S.resume=null;S.round=null;S.screen='setup'}
+  else if(S.screen!=='setup'){S.resume=S.screen;S.screen='setup'}
   timeLeft=(S.tmin||2)*60;
   render();connect();
 }
