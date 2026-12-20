@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>(function(){var w=Math.min(screen.width,screen.height);if(w&&w<390)document.querySelector('meta[name=viewport]').setAttribute("content","width=390,viewport-fit=cover")})()</script><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Imposter">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>(function(){var K="imp_size";function big(){try{return localStorage.getItem(K)==="big"}catch(e){return false}}function a(){var b=big(),s=Math.min(screen.width,screen.height)||390,w=s<390?390:s,m=document.querySelector("meta[name=viewport]");m.setAttribute("content",(!b&&s>=390)?"width=device-width,initial-scale=1,viewport-fit=cover":"width="+(b?Math.round(w/1.1):w)+",viewport-fit=cover")}window.__isBig=big;a();document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-size]");if(!t)return;try{localStorage.setItem(K,t.getAttribute("data-size")==="big"?"big":"n")}catch(_){}a();document.querySelectorAll("[data-size]").forEach(function(x){x.setAttribute("aria-pressed",String(x===t))})})})()</script><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Imposter">
 <meta name="theme-color" content="#0e1b1c">
 <title>Imposter</title>
 <link rel="manifest" href="manifest.webmanifest?v=7">
@@ -348,6 +348,7 @@ function settingsView(){
   return `<h2 class="h2">${L('Settings','Definições')}</h2>
   <div class="card">
     <div class="opt"><div><b>${L('Language','Idioma')}</b><small>${L('Screens and word lists','Ecrãs e listas de palavras')}</small></div><div class="seg"><button data-lang="en" aria-pressed="${S.lang==='en'}">EN</button><button data-lang="pt" aria-pressed="${S.lang==='pt'}">PT</button></div></div>
+    <div class="opt"><div><b>${L('Display size','Tamanho')}</b><small>${L('Everything 10% bigger','Tudo 10% maior')}</small></div><div class="seg" style="width:176px"><button data-size="n" aria-pressed="${!window.__isBig()}">${L('Normal','Normal')}</button><button data-size="big" aria-pressed="${window.__isBig()}">${L('Bigger','Maior')}</button></div></div>
   </div>
   <p class="note">${L('A round already in progress keeps its language; the next round uses the new one.','Uma ronda já a decorrer mantém o idioma; a próxima usa o novo.')}</p>
   <button class="btn big" style="margin-top:18px" data-tab="play">${L('Done','Feito')}</button>`;
@@ -719,6 +720,6 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 }
 </script>
 <script>(function(){var m=document.querySelector('meta[name=theme-color]'),q=matchMedia("(prefers-color-scheme: dark)");function f(){var t=document.documentElement.dataset.theme;var d=t?t==="dark":q.matches;m.content=d?"#0e1b1c":"#eef4f4"}f();try{q.addEventListener("change",f)}catch(e){}})();</script>
-<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js?v=r2").catch(()=>{}));</script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js?v=r3").catch(()=>{}));</script>
 </body>
 </html>
