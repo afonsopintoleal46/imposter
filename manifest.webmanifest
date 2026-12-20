@@ -4,10 +4,10 @@
   "description": "Pass-and-play party word game",
   "start_url": "./",
   "scope": "./",
-  "display": "fullscreen",
+  "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#eef4f4",
-  "theme_color": "#eef4f4",
+  "background_color": "#0e1b1c",
+  "theme_color": "#162a2b",
   "icons": [
     {
       "src": "icon-192.png",
@@ -26,8 +26,5 @@
       "purpose": "maskable"
     }
   ],
-  "display_override": [
-    "fullscreen",
-    "standalone"
-  ]
+  "id": "./"
 }
