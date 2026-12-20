@@ -340,7 +340,7 @@ function render(){
   if(tab==='scores')app.innerHTML=boardView()+histView();
   else if(tab==='rules')app.innerHTML=rulesView();
   else if(tab==='settings')app.innerHTML=settingsView();
-  else app.innerHTML=({setup:setupView,reveal:revealView,play:playView,vote:voteView,guess:guessView,result:resultView})[S.screen]();
+  else app.innerHTML=({setup:setupView,reveal:revealView,play:playView,vote:voteView,out:outView,guess:guessView,result:resultView})[S.screen]();
   if(tab==='play'&&S.screen==='play')tick();
 }
 
@@ -415,13 +415,21 @@ function revealView(){
   </div>`;
 }
 
+
+function alive(){const r=S.round;return r.order.filter(i=>!r.out.includes(i))}
+function impsLeft(){const r=S.round;return r.impostors.filter(i=>!r.out.includes(i))}
+function maxVotes(){const r=S.round;return Math.max(1,S.players.length-2*r.impostors.length)}
+function voteNo(){return S.round.votes.length+1}
+
 function playView(){
-  const r=S.round, ord=r.order.map(i=>S.players[i]);
-  return `<h2 class="h2">${L('Clue time','Hora das pistas')}</h2>
+  const r=S.round, ord=alive().map(i=>S.players[i]), il=impsLeft().length, vn=voteNo();
+  const outs=r.out.map(i=>S.players[i]);
+  return `<h2 class="h2">${L('Clue time','Hora das pistas')}${vn>1?` <span class="pill b"><i></i>${L('Vote','Votação')} ${vn}</span>`:''}</h2>
   <div class="card">
-    <p style="margin:0 0 12px;font-weight:600">${L('Go around twice. Each player says <b>one word</b> linked to the secret.','Deem duas voltas. Cada jogador diz <b>uma palavra</b> ligada ao segredo.')}</p>
+    <p style="margin:0 0 12px;font-weight:600">${vn>1?L('Same word, new clues. Each player still in says <b>one new word</b>.','Mesma palavra, novas pistas. Cada jogador em jogo diz <b>uma palavra nova</b>.'):L('Go around twice. Each player says <b>one word</b> linked to the secret.','Deem duas voltas. Cada jogador diz <b>uma palavra</b> ligada ao segredo.')}</p>
     <div class="order">${ord.map((n,k)=>`<span class="chip">${av(n,pIdx(n))}<span>${esc(n)}</span></span>${k<ord.length-1?'<span class="arrow">›</span>':''}`).join('')}</div>
-    <p class="note" style="margin-left:0">${esc(ord[0])} ${L('starts','começa')} · ${r.impostors.length>1?L('2 imposters','2 imposters'):L('1 imposter','1 imposter')} ${L('this round','nesta ronda')}</p>
+    <p class="note" style="margin-left:0">${esc(ord[0])} ${L('starts','começa')} · ${il>1?L('2 imposters to find','2 imposters por descobrir'):L('1 imposter to find','1 imposter por descobrir')}</p>
+    ${outs.length?`<p class="note" style="margin-left:0">${L('Out','Fora')}: ${outs.map(esc).join(', ')}</p>`:''}
   </div>
   <h2 class="h2">${L('Debate','Debate')}</h2>
   <div class="card" style="text-align:center">
@@ -431,45 +439,60 @@ function playView(){
 }
 
 function voteView(){
-  const r=S.round, sel=r.pick;
-  return `<h2 class="h2">${L('Time to vote','Hora de votar')}</h2>
-  <p class="note" style="margin-top:-4px">${L('Vote together (hands up on three!), then tap who the group voted out.','Votem todos ao mesmo tempo (mão no ar ao três!) e toquem em quem foi expulso.')}</p>
-  <div class="vgrid">${S.players.map((s,si)=>`<button class="vbtn" data-pick="${si}" aria-pressed="${sel===si}">${av(s,si)}<span>${esc(s)}</span></button>`).join('')}
+  const r=S.round, sel=r.pick, list=alive();
+  return `<h2 class="h2">${L('Time to vote','Hora de votar')} <span class="pill b"><i></i>${L('Vote','Votação')} ${voteNo()}</span></h2>
+  ${r.tie?`<div class="banner" style="margin-top:0"><div><div class="lab">${L('It was a tie','Houve empate')}</div><b>${L('Re-vote between the tied players only.','Voltem a votar só entre os empatados.')}</b></div></div>`
+  :`<p class="note" style="margin-top:-4px">${L('Vote together (hands up on three!), then tap who the group voted out.','Votem todos ao mesmo tempo (mão no ar ao três!) e toquem em quem foi expulso.')}</p>`}
+  <div class="vgrid" style="margin-top:14px">${list.map(si=>`<button class="vbtn" data-pick="${si}" aria-pressed="${sel===si}">${av(S.players[si],si)}<span>${esc(S.players[si])}</span></button>`).join('')}
   <button class="vbtn tie" data-pick="-1" aria-pressed="${sel===-1}"><span class="av" style="background:var(--mut)">=</span><span>${L("It's a tie",'Empate')}</span></button></div>
-  <div class="sticky"><button class="btn big hot" data-act="tally" ${sel==null?'disabled':''}>${sel==null?L('Pick who is out','Escolham quem sai'):sel===-1?L('Nobody is out','Ninguém sai'):L('Vote out ','Expulsar ')+esc(S.players[sel])}</button></div>`;
+  <div class="sticky"><button class="btn big hot" data-act="tally" ${sel==null?'disabled':''}>${sel==null?L('Pick who is out','Escolham quem sai'):sel===-1?L('Tie: vote again','Empate: votar outra vez'):L('Vote out ','Expulsar ')+esc(S.players[sel])}</button></div>`;
+}
+
+function outView(){
+  const r=S.round, last=r.votes[r.votes.length-1], n=S.players[last.p], wasImp=last.imp, il=impsLeft().length;
+  return `<div class="res ${wasImp?'crew':'imp'}" style="margin-top:6px"><span class="bub" style="left:75%;top:-30%;width:140px;height:140px"></span>
+    <div class="lab">${L('Vote','Votação')} ${r.votes.length}</div>
+    <h2>${esc(n)} ${wasImp?L('was an Imposter!','era Imposter!'):L('was not the Imposter.','não era o Imposter.')}</h2>
+    <p>${wasImp?L('One Imposter down, one to go. Keep listening.','Um Imposter apanhado, falta outro. Continuem atentos.'):L(`${n} is out. The Imposter is still among you.`,`${n} está fora. O Imposter continua entre vocês.`)}</p></div>
+  <p class="note">${L('Players still in','Jogadores em jogo')}: ${alive().map(i=>esc(S.players[i])).join(', ')}</p>
+  <div class="sticky"><button class="btn big hot" data-act="nextClue">${L('Next clue round','Nova ronda de pistas')}</button></div>`;
 }
 
 function guessView(){
-  const r=S.round, n=S.players[r.eliminated];
+  const r=S.round, team=r.impostors.map(i=>S.players[i]);
   return `<div class="res imp" style="margin-top:6px"><span class="bub" style="left:75%;top:-30%;width:140px;height:140px"></span>
-    <div class="lab">${L('Caught!','Apanhado!')}</div><h2>${esc(n)} ${L('is an imposter','é imposter')}</h2><p>${L('Last chance: guess the secret word to steal the win.','Última hipótese: adivinha a palavra secreta e rouba a vitória.')}</p></div>
+    <div class="lab">${L('Caught!','Apanhado!')}</div><h2>${team.length>1?`${team.map(esc).join(' & ')} ${L('were the Imposters','eram os Imposters')}`:`${esc(team[0])} ${L('is the Imposter','é o Imposter')}`}</h2><p>${team.length>1?L('Last chance: decide together and guess the secret word to steal the win.','Última hipótese: decidam juntos e adivinhem a palavra secreta para roubar a vitória.'):L('Last chance: guess the secret word to steal the win.','Última hipótese: adivinha a palavra secreta e rouba a vitória.')}</p></div>
     <div class="opts">${r.options.map(o=>`<button data-guess="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
 }
 
-function whyText(codes){if(typeof codes==='string')return codes;return (codes||[]).map(c=>({surv:L('Escaped as imposter','Escapou como imposter'),guess:L('Guessed the word','Adivinhou a palavra'),crew:L('Caught the imposter','Apanhou o imposter')})[c]||c).join(' · ')}
+function whyText(codes){if(typeof codes==='string')return codes;return (codes||[]).map(c=>{
+  if(typeof c==='object'){if(c.k==='surv')return L(`Survived ${c.n} vote${c.n===1?'':'s'}`,`Sobreviveu a ${c.n} votaç${c.n===1?'ão':'ões'}`);if(c.k==='crew')return L(`Caught on vote ${c.n}`,`Apanhado na votação ${c.n}`)}
+  return ({surv:L('Escaped as imposter','Escapou como imposter'),guess:L('Guessed the word','Adivinhou a palavra'),crew:L('Caught the imposter','Apanhou o imposter'),win:L('Imposter win bonus','Bónus de vitória do imposter')})[c]||c}).join(' · ')}
 
 function resultView(){
-  const r=S.round, impWin=r.outcome!=='crew', p=pack(r.cat);
-  const head={crew:L('Crew wins!','A equipa ganha!'),survived:L('Imposter wins!','O imposter ganha!'),guessed:L('Imposter steals it!','O imposter rouba!')}[r.outcome];
-  const imps=r.impostors.map(i=>S.players[i]).join(' & ');
-  const el=r.eliminated!=null?S.players[r.eliminated]:'';
-  const sub=r.outcome==='survived'?(r.eliminated==null?L(`The vote tied, so ${imps} slipped away.`,`Houve empate, por isso ${imps} escapou.`):L(`You voted out ${el}, but it was ${imps}.`,`Expulsaram ${el}, mas era ${imps}.`))
-    :r.outcome==='guessed'?L(`${el} was caught but guessed the word.`,`${el} foi apanhado mas adivinhou a palavra.`)
+  const r=S.round, impWin=r.outcome!=='crew', p=pack(r.cat), team=r.impostors.map(i=>S.players[i]), two=team.length>1;
+  const head={crew:L('Crew wins!','A equipa ganha!'),survived:two?L('Imposters win!','Os imposters ganham!'):L('Imposter wins!','O imposter ganha!'),guessed:two?L('Imposters steal it!','Os imposters roubam!'):L('Imposter steals it!','O imposter rouba!')}[r.outcome];
+  const imps=team.join(' & ');
+  const sub=r.outcome==='survived'?L(`${imps} survived until the end.`,`${imps} sobreviveu até ao fim.`)
+    :r.outcome==='guessed'?L(`${imps} got caught but guessed the word.`,`${imps} foi apanhado mas adivinhou a palavra.`)
     :L(`${imps} got caught and missed the word`,`${imps} foi apanhado e falhou a palavra`)+(r.guess?L(` (guessed “${r.guess}”)`,` (disse “${r.guess}”)`):'')+'.';
   const tot=S.session.totals, scored=S.session.scored!==false;
   const rows=S.players.map((n,i)=>({n,i,v:r.points[n]||0,why:r.why[n],t:tot[n]||0})).sort((a,b)=>b.v-a.v||b.t-a.t);
   const bubs=[[72,-25,150],[86,55,80],[-18,62,110]].map(([x,y,s])=>`<span class="bub" style="left:${x}%;top:${y}%;width:${s}px;height:${s}px"></span>`).join('');
+  const tl=r.votes.map((v,k)=>`<div class="pt"><span class="o" style="width:20px;color:var(--mut)">${k+1}</span>${av(S.players[v.p],v.p)}<div class="n">${esc(S.players[v.p])}</div><span class="pill ${v.imp?'p':''}"><i></i>${v.imp?'Imposter':L('Crew','Equipa')}</span></div>`).join('');
   return `<div class="res ${impWin?'imp':'crew'}" style="margin-top:6px">${bubs}
     <div class="lab">${L('Round','Ronda')} ${S.session.rounds.length} · ${esc(p.n[r.lang==='pt'?1:0])} · ${lvlName(r.level)}</div>
     <h2>${head}</h2>
     <p>${esc(sub)}</p>
     <div class="wd">${esc(r.word)}</div>
   </div>
+  ${tl?`<h2 class="h2">${L('Who was voted out','Quem foi expulso')}</h2><div class="card">${tl}</div>`:''}
   ${scored?`<h2 class="h2">${L('This round','Esta ronda')}</h2><div class="card">${rows.map(x=>`<div class="pt">${av(x.n,x.i)}<div class="n">${esc(x.n)}${r.impostors.includes(x.i)?` <span class="pill p"><i></i>Imposter</span>`:''}<div class="why">${esc(whyText(x.why))||L('No points','Sem pontos')}</div></div><span class="v ${x.v?'plus':'muted'}">+${x.v}</span></div>`).join('')}</div>
   <h2 class="h2">${L('Game total','Total do jogo')}</h2><div class="card">${Object.entries(tot).sort((a,b)=>b[1]-a[1]).map(([n,v],k)=>`<div class="pt"><span class="o" style="width:20px;color:var(--mut)">${k+1}</span>${av(n,pIdx(n))}<div class="n">${esc(n)}</div><span class="v">${v}</span></div>`).join('')}</div>`
-  :`<h2 class="h2">${L('Wins so far','Vitórias até agora')}</h2><div class="card"><div class="pt"><span class="av" style="background:var(--teal)">✓</span><div class="n">${L('Crew','Equipa')}</div><span class="v">${S.session.rounds.filter(x=>x.outcome==='crew').length}</span></div><div class="pt"><span class="av" style="background:var(--coral)">?</span><div class="n">${L('Imposters','Imposters')}</div><span class="v">${S.session.rounds.filter(x=>x.outcome!=='crew').length}</span></div></div>`}
+  :`<h2 class="h2">${L('Wins so far','Vitórias até agora')}</h2><div class="card"><div class="pt"><span class="av" style="background:var(--teal)">C</span><div class="n">${L('Crew','Equipa')}</div><span class="v">${S.session.rounds.filter(x=>x.outcome==='crew').length}</span></div><div class="pt"><span class="av" style="background:var(--coral)">?</span><div class="n">${L('Imposters','Imposters')}</div><span class="v">${S.session.rounds.filter(x=>x.outcome!=='crew').length}</span></div></div>`}
   <div class="sticky"><div class="row" style="flex-wrap:nowrap"><button class="btn big ghost" data-act="endSession" style="flex:1">${L('End game','Terminar')}</button><button class="btn big hot" data-act="again" style="flex:2">${L('Next round','Próxima ronda')}</button></div></div>`;
 }
+
 
 /* ---------- scores + history ---------- */
 function boardView(){
@@ -508,25 +531,27 @@ function histView(){
         :`<span class="pill"><i></i>${winners.length?esc(winners.join(' & '))+L(' won',winners.length>1?' ganharam':' ganhou'):L('No winner','Sem vencedor')}</span>`}
       <span class="pill b"><i></i>${nr} ${nr===1?L('round','ronda'):L('rounds','rondas')}</span>
       <div class="mini" style="flex-basis:100%">${fun?s.players.map(n=>`<span>${esc(n)}</span>`).join(''):tot.map(([n,v])=>`<span>${esc(n)} <b>${v}</b></span>`).join('')}</div></summary>
-      <div class="rounds">${(s.rounds||[]).map((r,k)=>`<div class="rd"><span class="o">#${k+1}</span><div><b>${esc(r.word)}</b> <span class="muted">· ${esc(r.catName)} · ${lvlName(r.level)}</span><br><span class="muted">Imposter: ${esc(r.impostors.join(' & '))}${r.eliminated?` · ${L('Voted out','Expulso')}: ${esc(r.eliminated)}`:` · ${L('Tied vote','Empate')}`}</span></div><span class="pill ${r.outcome==='crew'?'':'p'}"><i></i>${r.outcome==='crew'?L('Crew','Equipa'):'Imposter'}</span></div>`).join('')}</div>
+      <div class="rounds">${(s.rounds||[]).map((r,k)=>`<div class="rd"><span class="o">#${k+1}</span><div><b>${esc(r.word)}</b> <span class="muted">· ${esc(r.catName)} · ${lvlName(r.level)}</span><br><span class="muted">Imposter: ${esc(r.impostors.join(' & '))}${(r.votedOut||(r.eliminated?[r.eliminated]:[])).length?` · ${L('Voted out','Expulsos')}: ${esc((r.votedOut||[r.eliminated]).join(', '))}`:''}</span></div><span class="pill ${r.outcome==='crew'?'':'p'}"><i></i>${r.outcome==='crew'?L('Crew','Equipa'):'Imposter'}</span></div>`).join('')}</div>
     </details>`}).join('')}`;
 }
 
 function rulesView(){
   const steps=S.lang==='pt'?[['Recebe a carta','Passem o telemóvel. Todos veem a mesma palavra secreta, exceto o imposter (que pode ver a categoria).'],
      ['Dá pistas','Deem duas voltas. Uma palavra cada. Muito óbvio ajuda o imposter, muito vago parece suspeito.'],
-     ['Debate e votação','Discutam e votem todos ao mesmo tempo. Quem tiver mais votos sai. Empate significa que ninguém sai.'],
-     ['Última hipótese','O imposter apanhado escolhe a palavra entre seis opções. Se acertar, rouba a ronda.']]
+     ['Debate e votação','Votem todos ao mesmo tempo. Quem tiver mais votos sai e só se revela se era o Imposter. Se não era, nova ronda de pistas. Empate: votem outra vez entre os empatados.'],
+     ['Quem ganha','A equipa ganha quando apanha todos os Imposters. Os Imposters ganham se chegarem ao fim: 1 contra 1 (ou 2 contra 2). Apanhados, ainda têm uma hipótese de adivinhar a palavra e roubar a vitória.']]
    :[['Get your card','Pass the phone. Everyone sees the same secret word, except the imposter (who may see the category).'],
      ['Give clues','Go around twice. One word each. Too obvious helps the imposter, too vague looks suspicious.'],
-     ['Debate & vote','Argue it out, then vote together. The player with most votes is out. A tie means nobody is.'],
-     ['Last chance','A caught imposter picks the word from six options. Right answer steals the round.']];
+     ['Debate & vote','Vote together. The player with most votes is out, and the app only says whether they were the Imposter. If not, play another clue round. Tie: re-vote between the tied players.'],
+     ['Who wins','The crew wins by catching every Imposter. Imposters win by lasting to the end: 1 vs 1 (or 2 vs 2). Once caught, they still get one guess at the word to steal the win.']];
   return `<h2 class="h2">${L('How to play','Como jogar')}</h2><div class="rules">${steps.map(([t,d],k)=>`<div class="card"><span class="num">${k+1}</span><div><b>${t}</b><span class="muted">${d}</span></div></div>`).join('')}</div>
   <h2 class="h2">${L('Points','Pontos')}</h2>
   <div class="card">
-    <div class="ptrow"><span>${L('Crew catches the imposter','A equipa apanha o imposter')}</span><b>${L('+1 each crew','+1 cada um da equipa')}</b></div>
-    <div class="ptrow"><span>${L('Imposter escapes or guesses the word','O imposter escapa ou adivinha a palavra')}</span><b>+2 imposter</b></div>
+    <div class="ptrow"><span>${L('Imposter: each vote survived','Imposter: cada votação sobrevivida')}</span><b>+1</b></div>
+    <div class="ptrow"><span>${L('Imposters win or guess the word','Imposters ganham ou adivinham a palavra')}</span><b>${L('+2 bonus','+2 bónus')}</b></div>
+    <div class="ptrow"><span>${L('Crew catches every Imposter','A equipa apanha todos os Imposters')}</span><b>${L('Early = more','Mais cedo = mais')}</b></div>
   </div>
+  <p class="note">${L("Crew points = players minus twice the Imposters, minus 1 for every wrong vote-out (at least 1). Everyone on the crew scores, even if voted out. Example with 6 players and 1 Imposter: caught on vote 1 = +4 each, vote 2 = +3, and so on.",'Pontos da equipa = jogadores menos o dobro dos Imposters, menos 1 por cada expulsão errada (mínimo 1). Toda a equipa pontua, mesmo quem foi expulso. Exemplo com 6 jogadores e 1 Imposter: apanhado na 1.ª votação = +4 cada, na 2.ª = +3, e assim por diante.')}</p>
   <p class="note">${L("Two imposters play as a team and both get the points. Turn off Keep score to play just for fun. Words don't repeat within a game.",'Dois imposters jogam em equipa e ambos recebem os pontos. Desliga Contar pontos para jogar só por diversão. As palavras não se repetem no mesmo jogo.')}</p>`;
 }
 
@@ -547,33 +572,35 @@ function startRound(){
   const st=rnd(n), dir=Math.random()<.5?1:-1;
   let order=[...Array(n)].map((_,j)=>((st+dir*j)%n+n)%n);
   while(impostors.includes(order[0]))order.push(order.shift()); // an imposter never opens
-  S.round={cat,idx,word,lang:S.lang,level:S.level,impostors,revealIdx:0,revealed:false,order,pick:null,eliminated:null,options:[],guess:null,outcome:null,points:{},why:{}};
+  S.round={cat,idx,word,lang:S.lang,level:S.level,impostors,revealIdx:0,revealed:false,order,pick:null,tie:false,out:[],votes:[],eliminated:null,options:[],guess:null,outcome:null,points:{},why:{}};
   S.resume=null;S.screen='reveal';stopTimer();timeLeft=S.tmin*60;save();render();toTop();
 }
 
 function tally(){
   const r=S.round;if(r.pick==null)return;
-  r.eliminated=r.pick>=0?r.pick:null;
-  if(r.eliminated!=null&&r.impostors.includes(r.eliminated)){
-    const others=shuf(words(pack(r.cat),r.level,r.lang).filter(w=>w!==r.word)).slice(0,5);
-    r.options=shuf([r.word,...others]);S.screen='guess';render();toTop();
-  }else finish('survived');
+  if(r.pick<0){r.tie=true;r.pick=null;render();toTop();return}
+  const p=r.pick, imp=r.impostors.includes(p);
+  r.votes.push({p,imp});r.out.push(p);r.pick=null;r.tie=false;
+  const il=impsLeft().length, crewLeft=alive().length-il;
+  if(il===0){const others=shuf(words(pack(r.cat),r.level,r.lang).filter(w=>w!==r.word)).slice(0,5);r.options=shuf([r.word,...others]);S.screen='guess';render();toTop();return}
+  if(il>=crewLeft)return finish('survived');
+  S.screen='out';render();toTop();
 }
 
 function finish(outcome){
   const r=S.round;r.outcome=outcome;
   const P={},W={},add=(n,v,why)=>{P[n]=(P[n]||0)+v;(W[n]=W[n]||[]).push(why)};
-  S.players.forEach((n,i)=>{
-    const imp=r.impostors.includes(i);
-    if(imp){if(outcome==='survived')add(n,2,'surv');if(outcome==='guessed')add(n,2,'guess')}
-    else if(outcome==='crew')add(n,1,'crew');
-  });
+  const total=r.votes.length;
+  r.impostors.forEach(i=>{const n=S.players[i];const k=r.votes.findIndex(v=>v.p===i);const surv=k<0?total:k;if(surv)add(n,surv,{k:'surv',n:surv});if(outcome!=='crew')add(n,2,outcome==='guessed'?'guess':'win')});
+  if(outcome==='crew'){const wrong=r.votes.filter(v=>!v.imp).length;const pts=Math.max(1,maxVotes()-wrong);S.players.forEach((n,i)=>{if(!r.impostors.includes(i))add(n,pts,{k:'crew',n:total})})}
   if(S.session.scored===false){for(const k in P)delete P[k];for(const k in W)delete W[k]}
   r.points=P;r.why=W;
   for(const[n,v]of Object.entries(P))S.session.totals[n]=(S.session.totals[n]||0)+v;
-  S.session.rounds.push({word:r.word,cat:r.cat,catName:pack(r.cat).n[r.lang==='pt'?1:0],level:r.level,lang:r.lang,impostors:r.impostors.map(i=>S.players[i]),eliminated:r.eliminated!=null?S.players[r.eliminated]:null,outcome,guess:r.guess,points:P,at:Date.now()});
+  const ve=r.votes.map(v=>S.players[v.p]);
+  S.session.rounds.push({word:r.word,cat:r.cat,catName:pack(r.cat).n[r.lang==='pt'?1:0],level:r.level,lang:r.lang,impostors:r.impostors.map(i=>S.players[i]),eliminated:ve.length?ve[ve.length-1]:null,votedOut:ve,outcome,guess:r.guess,points:P,at:Date.now()});
   S.screen='result';stopTimer();persistSession();save();render();toTop();
 }
+
 
 /* ---------- timer ---------- */
 let timeLeft=120,timerOn=false;
@@ -654,6 +681,7 @@ document.addEventListener('click',e=>{
   else if(a==='resetTimer'){stopTimer();timeLeft=S.tmin*60;tick()}
   else if(a==='toVote'){stopTimer();S.screen='vote';render();toTop()}
   else if(a==='tally')tally();
+  else if(a==='nextClue'){S.screen='play';timeLeft=S.tmin*60;stopTimer();render();toTop()}
   else if(a==='resume'){S.screen=S.resume||'setup';S.resume=null;tab='play';render();toTop()}
   else if(a==='clearCats'){S.cats=[];render()}
   else if(a==='clearAll')ask(L('Delete all finished games?','Apagar todos os jogos terminados?'),L('Delete all','Apagar tudo'),clearAll);
@@ -674,6 +702,7 @@ function start(data){
   if(!S.lang)S.lang='en';
   if(S.round&&!S.round.lang)S.round.lang='en';
   if(S.round&&S.round.pick===undefined)S.round.pick=null;
+  if(S.round){S.round.out=S.round.out||[];S.round.votes=S.round.votes||[];S.round.tie=!!S.round.tie}
   if(S.scored===undefined)S.scored=true;
   if(!S.mode){S.mode=(!S.cat||S.cat==='mix'||!pack(S.cat))?'chaos':'pick';S.cats=S.mode==='pick'?[S.cat]:[]}
   S.cats=(S.cats||[]).filter(pack);if(S.cat==='padel'&&S.mode==='pick'&&!S.cats.length)S.mode='chaos';
@@ -689,7 +718,7 @@ setInterval(()=>S&&ls.set('imp_state',S),5000);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>
-<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 <script>(function(){var m=document.querySelector('meta[name=theme-color]'),q=matchMedia("(prefers-color-scheme: dark)");function f(){var t=document.documentElement.dataset.theme;var d=t?t==="dark":q.matches;m.content=d?"#0e1b1c":"#eef4f4"}f();try{q.addEventListener("change",f)}catch(e){}})();</script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </body>
 </html>
