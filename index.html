@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Imposter"><script>(function(){function f(){if(navigator.standalone){var h=Math.max(innerHeight,screen.height>screen.width?screen.height:screen.width);document.documentElement.style.setProperty("--appH",h+"px")}}f();addEventListener("resize",f)})()</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Imposter"><script>(function(){function f(){var s=0;if(navigator.standalone){var H=Math.max(screen.height,screen.width);if(innerHeight<innerWidth)H=Math.min(screen.height,screen.width);s=Math.max(0,Math.min(80,H-innerHeight))}document.documentElement.style.setProperty("--strip",s+"px")}f();addEventListener("resize",f)})()</script>
 <meta name="theme-color" content="#0e1b1c">
 <title>Imposter</title>
 <link rel="manifest" href="manifest.webmanifest?v=7">
@@ -231,7 +231,7 @@ input[type=text]:disabled{opacity:.5}
 .modal h3{font-size:20px}
 .modal .row{flex-wrap:nowrap;margin-top:16px}
 .modal .btn{flex:1}
-@supports(-webkit-touch-callout:none){@media(max-width:619px),(max-height:699px){html,body{position:fixed;inset:0;height:var(--appH,100%);overflow:hidden;overscroll-behavior:none;padding:0;margin:0}.phone{position:fixed;inset:0;bottom:auto;width:auto;height:var(--appH,100%);min-height:0;max-width:none;margin:0;border:0;border-radius:0;box-shadow:none}.bar{padding-top:calc(26px + env(safe-area-inset-top))}.tabbar{padding-bottom:min(20px,calc(6px + env(safe-area-inset-bottom)));box-shadow:none}}}</style>
+@supports(-webkit-touch-callout:none){@media(max-width:619px),(max-height:699px){html,body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;padding:0;margin:0;background:var(--card)}.phone{position:fixed;inset:0;width:auto;height:auto;min-height:0;max-width:none;margin:0;border:0;border-radius:0;box-shadow:none}.bar{padding-top:calc(26px + env(safe-area-inset-top))}.tabbar{padding-bottom:max(4px,calc(min(20px,calc(6px + env(safe-area-inset-bottom))) - var(--strip,0px)));box-shadow:none}}}}</style>
 <script>
 {
 /* Word packs: w = English [easy, hard], p = Portuguese [easy, hard], same order */
@@ -719,6 +719,6 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 }
 </script>
 <script>(function(){var m=document.querySelector('meta[name=theme-color]'),q=matchMedia("(prefers-color-scheme: dark)");function f(){var t=document.documentElement.dataset.theme;var d=t?t==="dark":q.matches;m.content=d?"#0e1b1c":"#eef4f4"}f();try{q.addEventListener("change",f)}catch(e){}})();</script>
-<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js?v=ios4").catch(()=>{}));</script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js?v=ios5").catch(()=>{}));</script>
 </body>
 </html>
